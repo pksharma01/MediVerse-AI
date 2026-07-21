@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Prediction History</title>
+</head>
+
+<body bgcolor="white">
+
+<center>
+
+<!-- Navbar -->
+
+<table width="100%" bgcolor="#071A3D" cellpadding="20">
+
+<tr>
+
+<td>
+<font color="white" size="6">
+<b>MediVerse AI Portal</b>
+</font>
+</td>
+
+<td align="right">
+
+<a href="/" style="color:white;text-decoration:none;">Home</a>
+&nbsp;&nbsp;
+
+<a href="/project" style="color:white;text-decoration:none;">Prediction</a>
+&nbsp;&nbsp;
+
+<a href="/about" style="color:#60A5FA;text-decoration:none;">
+About
+</a>
+&nbsp;&nbsp;
+
+<a href="/history" style="color:white;text-decoration:none;">History</a>
+&nbsp;&nbsp;
+
+<a href="/contact" style="color:white;text-decoration:none;">Contact</a>
+
+</td>
+
+</tr>
+
+</table>
+
+<br><br>
+
+<h1>
+Prediction History
+</h1>
+
+<br>
+
+<table
+width="100%"
+border="1"
+cellpadding="15"
+bgcolor="white">
+
+<tr bgcolor="#0A192F">
+
+<th>
+<font color="white">ID</font>
+</th>
+
+<th>
+<font color="white">Patient</font>
+</th>
+
+<th>
+<font color="white">Age</font>
+</th>
+
+<th>
+<font color="white">Gender</font>
+</th>
+
+<th>
+<font color="white">Symptom</font>
+</th>
+
+<th>
+<font color="white">Prediction</font>
+</th>
+
+<th>
+<font color="white">Date & Time</font>
+</th>
+
+</tr>
+
+{% for row in records %}
+
+<tr align="center">
+
+<td>{{row.ID}}</td>
+
+<td>{{row.Patient}}</td>
+
+<td>{{row.Age}}</td>
+
+<td>{{row.Gender}}</td>
+
+<td>{{row.Symptom}}</td>
+
+<td>{{row.Disease}}</td>
+
+<td>{{row.Date}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<table width="100%" bgcolor="#071A3D" cellpadding="15">
+
+<tr>
+<td align="center">
+
+<font color="white">
+© 2026 MediVerse AI Portal
+</font>
+
+</td>
+</tr>
+
+</table>
+
+</center>
+
+</body>
+</html>

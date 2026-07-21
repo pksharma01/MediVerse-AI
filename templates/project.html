@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HealthAI Prediction</title>
+</head>
+
+<body style="
+background:linear-gradient(to right,#0f172a,#1e3a8a);
+font-family:Arial;
+margin:0;
+padding:0;">
+
+<!-- Header -->
+
+<table width="100%" bgcolor="#111827" cellpadding="20">
+<tr>
+<td>
+<font color="white" size="6">
+<b>🏥 Health Predictor</b>
+</font>
+</td>
+
+<td align="right">
+<a href="/" style="color:white;text-decoration:none;">Home</a>&nbsp;&nbsp;
+<a href="/project" style="color:white;text-decoration:none;">Prediction</a>&nbsp;&nbsp;
+<a href="/about" style="color:white;text-decoration:none;">About</a>&nbsp;&nbsp;
+<a href="/history" style="color:white;text-decoration:none;">History</a>&nbsp;&nbsp;
+<a href="/contact" style="color:white;text-decoration:none;">Contact</a>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<center>
+
+<table
+width="700"
+bgcolor="white"
+cellpadding="25"
+style="
+border-radius:20px;
+box-shadow:0px 10px 30px rgba(0,0,0,0.3);">
+
+<tr>
+<td>
+
+<center>
+
+<h1 style="color:#1e3a8a;">
+Patient Health Prediction
+</h1>
+
+<p style="color:rgb(4, 40, 57);">
+Enter patient details for disease prediction
+</p>
+
+</center>
+
+<form action="{{ url_for('predict') }}" method="POST">
+
+<table width="100%" cellpadding="10">
+
+<tr>
+<td><b>Age</b></td>
+<td>
+<input
+type="number"
+name="age"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Gender</b></td>
+<td>
+<select
+name="gender"
+style="width:100%;padding:10px;border-radius:8px;">
+
+{% for gender in Genders %}
+<option>{{ gender }}</option>
+{% endfor %}
+
+</select>
+</td>
+</tr>
+
+<tr>
+<td><b>BMI</b></td>
+<td>
+<input
+type="number"
+step="0.1"
+name="bmi"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Blood Pressure</b></td>
+<td>
+<input
+type="number"
+name="bloodpressure"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Glucose Level</b></td>
+<td>
+<input
+type="number"
+name="glucoselevel"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Cholesterol</b></td>
+<td>
+<input
+type="number"
+name="cholesterol"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Heart Rate</b></td>
+<td>
+<input
+type="number"
+name="heartrate"
+style="width:95%;padding:10px;border-radius:8px;">
+</td>
+</tr>
+
+<tr>
+<td><b>Smoking</b></td>
+<td>
+<select
+name="smoking"
+style="width:100%;padding:10px;border-radius:8px;">
+
+{% for smoke in Smokings %}
+<option>{{ smoke }}</option>
+{% endfor %}
+
+</select>
+</td>
+</tr>
+
+<tr>
+<td><b>Alcohol</b></td>
+<td>
+<select
+name="alcohol"
+style="width:100%;padding:10px;border-radius:8px;">
+
+{% for alcohol in Alcohols %}
+<option>{{ alcohol }}</option>
+{% endfor %}
+
+</select>
+</td>
+</tr>
+
+<tr>
+<td><b>Physical Activity</b></td>
+<td>
+<select
+name="physicalactivity"
+style="width:100%;padding:10px;border-radius:8px;">
+
+{% for activity in PhysicalActivities %}
+<option>{{ activity }}</option>
+{% endfor %}
+
+</select>
+</td>
+</tr>
+
+<tr>
+<td><b>Family History</b></td>
+<td>
+<select
+name="familyhistory"
+style="width:100%;padding:10px;border-radius:8px;">
+
+{% for family in FamilyHistories %}
+<option>{{ family }}</option>
+{% endfor %}
+
+</select>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+
+<br>
+
+<button
+type="submit"
+style="
+background:#2563eb;
+color:white;
+border:none;
+padding:15px 40px;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;">
+
+🔍 Predict Disease
+
+</button>
+
+</td>
+</tr>
+
+</table>
+
+</form>
+
+{% if prediction %}
+
+<br><br>
+
+<div style="
+background:#dcfce7;
+padding:20px;
+border-radius:10px;
+border-left:8px solid green;">
+
+<h2 style="color:green;">
+Prediction Result
+</h2>
+
+<h1>
+{{ prediction }}
+</h1>
+
+</div>
+
+{% endif %}
+
+</td>
+</tr>
+</table>
+
+</center>
+
+<br><br>
+
+</body>
+</html>
